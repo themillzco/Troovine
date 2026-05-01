@@ -577,7 +577,7 @@ function ContactScreen() {
               <input
                 type={field.type}
                 placeholder={field.placeholder}
-                value={form[field.key]}
+                value={form[field.key as keyof typeof form]}
                 onChange={e => setForm({ ...form, [field.key as keyof typeof form]: e.target.value })}
                 style={{
                   width: "100%", padding: "14px 16px",
