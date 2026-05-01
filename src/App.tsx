@@ -220,8 +220,8 @@ function HomeScreen({ setScreen }: { setScreen: (s: string) => void }) {
             fontFamily: "'DM Sans', sans-serif", letterSpacing: 0.5,
             transition: "all 0.2s", boxShadow: `0 8px 32px ${COLORS.lime}44`,
           }}
-            onMouseEnter={e => { e.target.style.transform = "translateY(-2px)"; e.target.style.boxShadow = `0 12px 40px ${COLORS.lime}66`; }}
-            onMouseLeave={e => { e.target.style.transform = "translateY(0)"; e.target.style.boxShadow = `0 8px 32px ${COLORS.lime}44`; }}
+            onMouseEnter={e => { e.currentTarget.style.transform = "translateY(-2px)"; e.currentTarget.style.boxShadow = `0 12px 40px ${COLORS.lime}66`; }}
+            onMouseLeave={e => { e.currentTarget.style.transform = "translateY(0)"; e.currentTarget.style.boxShadow = `0 8px 32px ${COLORS.lime}44`; }}
           >
             Work With Me →
           </button>
@@ -232,8 +232,8 @@ function HomeScreen({ setScreen }: { setScreen: (s: string) => void }) {
             fontFamily: "'DM Sans', sans-serif",
             transition: "all 0.2s",
           }}
-            onMouseEnter={e => { e.target.style.borderColor = COLORS.lime; e.target.style.color = COLORS.lime; }}
-            onMouseLeave={e => { e.target.style.borderColor = `${COLORS.white}33`; e.target.style.color = COLORS.white; }}
+            onMouseEnter={e => { e.currentTarget.style.borderColor = COLORS.lime; e.currentTarget.style.color = COLORS.lime; }}
+            onMouseLeave={e => { e.currentTarget.style.borderColor = `${COLORS.white}33`; e.currentTarget.style.color = COLORS.white; }}
           >
             View Services
           </button>
@@ -578,7 +578,7 @@ function ContactScreen() {
                 type={field.type}
                 placeholder={field.placeholder}
                 value={form[field.key]}
-                onChange={e => setForm({ ...form, [field.key]: e.target.value })}
+                onChange={e => setForm({ ...form, [field.key as keyof typeof form]: e.target.value })}
                 style={{
                   width: "100%", padding: "14px 16px",
                   background: COLORS.charcoal, border: `1px solid ${COLORS.darkGray}`,
@@ -586,8 +586,8 @@ function ContactScreen() {
                   fontFamily: "'DM Sans', sans-serif", outline: "none",
                   transition: "border-color 0.2s",
                 }}
-                onFocus={e => e.target.style.borderColor = COLORS.lime}
-                onBlur={e => e.target.style.borderColor = COLORS.darkGray}
+                onFocus={e => e.currentTarget.style.borderColor = COLORS.lime}
+                onBlur={e => e.currentTarget.style.borderColor = COLORS.darkGray}
               />
             </div>
           ))}
@@ -606,8 +606,8 @@ function ContactScreen() {
                 fontSize: 15, fontFamily: "'DM Sans', sans-serif", outline: "none",
                 cursor: "pointer",
               }}
-              onFocus={e => e.target.style.borderColor = COLORS.lime}
-              onBlur={e => e.target.style.borderColor = COLORS.darkGray}
+              onFocus={e => e.currentTarget.style.borderColor = COLORS.lime}
+              onBlur={e => e.currentTarget.style.borderColor = COLORS.darkGray}
             >
               <option value="">Select a service...</option>
               {services.map(s => <option key={s.id} value={s.title}>{s.title}</option>)}
@@ -630,8 +630,8 @@ function ContactScreen() {
                 fontFamily: "'DM Sans', sans-serif", outline: "none",
                 resize: "vertical", transition: "border-color 0.2s",
               }}
-              onFocus={e => e.target.style.borderColor = COLORS.lime}
-              onBlur={e => e.target.style.borderColor = COLORS.darkGray}
+              onFocus={e => e.currentTarget.style.borderColor = COLORS.lime}
+              onBlur={e => e.currentTarget.style.borderColor = COLORS.darkGray}
             />
           </div>
 
@@ -644,8 +644,8 @@ function ContactScreen() {
             boxShadow: `0 8px 32px ${COLORS.lime}44`,
             transition: "all 0.2s",
           }}
-            onMouseEnter={e => { e.target.style.transform = "translateY(-2px)"; e.target.style.boxShadow = `0 12px 40px ${COLORS.lime}66`; }}
-            onMouseLeave={e => { e.target.style.transform = "translateY(0)"; e.target.style.boxShadow = `0 8px 32px ${COLORS.lime}44`; }}
+            onMouseEnter={e => { e.currentTarget.style.transform = "translateY(-2px)"; e.currentTarget.style.boxShadow = `0 12px 40px ${COLORS.lime}66`; }}
+            onMouseLeave={e => { e.currentTarget.style.transform = "translateY(0)"; e.currentTarget.style.boxShadow = `0 8px 32px ${COLORS.lime}44`; }}
           >
             Send Message →
           </button>
