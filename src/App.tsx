@@ -84,7 +84,7 @@ const testimonials = [
 
 // ---- COMPONENTS ----
 
-function NavBar({ activeScreen, setScreen }) {
+function NavBar({ activeScreen, setScreen }: { activeScreen: string; setScreen: (s: string) => void }) {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
@@ -132,7 +132,7 @@ function NavBar({ activeScreen, setScreen }) {
   );
 }
 
-function HomeScreen({ setScreen }) {
+function HomeScreen({ setScreen }: { setScreen: (s: string) => void }) {
   const [visible, setVisible] = useState(false);
   useEffect(() => { setTimeout(() => setVisible(true), 100); }, []);
 
@@ -363,7 +363,7 @@ function ServicesScreen() {
   );
 }
 
-function PricingScreen({ setScreen }) {
+function PricingScreen({ setScreen }: { setScreen: (s: string) => void }) {
   return (
     <div style={{
       minHeight: "100vh", background: COLORS.black,
@@ -663,7 +663,7 @@ function ContactScreen() {
 }
 
 // ---- MAIN APP ----
-export default function TroovineApp() {
+export default function App() {
   const [screen, setScreen] = useState("home");
 
   const renderScreen = () => {
